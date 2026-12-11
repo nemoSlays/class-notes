@@ -1,0 +1,57 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; text-align: center; padding: 50px; }
+        iframe { width: 80%; height: 600px; border: none; margin-top: 20px; }
+        .game-btn { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; }
+    </style>
+    
+    <!-- Anti-DevTools Script -->
+    <script>
+        // Disable Right-Click
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // Disable Keyboard Shortcuts (F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U)
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123) { return false; } // F12
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { return false; }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { return false; }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { return false; }
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { return false; } // View Source
+        };
+
+        // DevTools detection loop (Infinite debugger loop)
+        setInterval(function() {
+            var startTime = performance.now();
+            debugger; // If DevTools is open, it will pause here indefinitely
+            var endTime = performance.now();
+            if (endTime - startTime > 100) {
+                document.body.innerHTML = "<h1>Access Denied: Developer Tools Detected.</h1>";
+            }
+        }, 100);
+    </script>
+</head>
+<body>
+
+    <h1>Welcome to the Dashboard</h1>
+    <p>Select an option below:</p>
+    
+    <!-- Navigation Buttons -->
+    <button class="game-btn" onclick="loadGame('https://example.com')">Launch Secure Node</button>
+
+    <br>
+    <!-- The container where proxy games load -->
+    <iframe id="game-frame" src="about:blank"></iframe>
+
+    <script>
+        function loadGame(url) {
+            document.getElementById('game-frame').src = url;
+        }
+    </script>
+</body>
+</html>
